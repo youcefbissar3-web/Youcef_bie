@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youcef – Personal Space</title>
+  <style>
+    :root {
+      --bg-1: #dff2ff;
+      --bg-2: #f4faff;
+      --text: #0f2942;
+      --muted: #4b6b88;
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --shadow: 0 12px 32px rgba(14, 116, 144, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-1: #091928;
+      --bg-2: #102a43;
+      --text: #f0f9ff;
+      --muted: #9fb3c8;
+      --glass: rgba(15, 35, 56, 0.72);
+      --glass-border: rgba(186, 230, 253, 0.18);
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+      opacity: 0.35;
+    }
+
+    .veil {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(224, 242, 254, 0.55), rgba(255, 255, 255, 0.25));
+      z-index: -1;
+    }
+
+    [data-theme="dark"] .veil {
+      background: radial-gradient(circle at top, rgba(12, 28, 46, 0.65), rgba(6, 15, 26, 0.8));
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .hero {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: 1.85rem; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .bio { color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button, .btn {
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    button:hover, .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card span { font-size: 0.85rem; color: var(--muted); }
+
+    #ed {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    #ed.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f2942;
+      font-family: inherit;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <h1 id="title">Youcef – Personal Space</h1>
+        <button type="button" id="themeToggle">الوضع الليلي</button>
+      </div>
+      <p class="subtitle" id="subtitle">أهلاً بك في صفحتي الشخصية</p>
+      <p class="bio" id="bio">نبذة مختصرة عني، مشاريعي، وطرق التواصل المباشر معي.</p>
+
+      <div class="actions" id="player">
+        <button type="button" class="btn-primary" id="openEditor">تعديل المحتوى</button>
+        <button type="button" id="audioToggle">تشغيل الصوت</button>
+      </div>
+      <audio id="bgm" src="https://zestful-amethyst-nv9732s4.edgeone.dev/" loop preload="none"></audio>
+    </section>
+
+    <section class="grid" id="linksGrid">
+      <a class="card" id="link-ig" href="https://instagram.com" target="_blank" rel="noopener">
+        <strong>Instagram</strong>
+        <span>حساب إنستغرام</span>
+      </a>
+      <a class="card" id="link-tt" href="https://tiktok.com" target="_blank" rel="noopener">
+        <strong>TikTok</strong>
+        <span>حساب تيك توك</span>
+      </a>
+      <a class="card" id="link-wa" href="https://wa.me/213000000000" target="_blank" rel="noopener">
+        <strong>WhatsApp</strong>
+        <span>مراسلة عبر واتساب</span>
+      </a>
+      <a class="card" id="link-tg" href="https://t.me/username" target="_blank" rel="noopener">
+        <strong>Telegram</strong>
+        <span>حساب تيليغرام</span>
+      </a>
+      <a class="card" id="link-phone" href="tel:+213000000000">
+        <strong>اتصال هاتفي</strong>
+        <span id="phoneText">+213 000 000 000</span>
+      </a>
+    </section>
+  </main>
+
+  <div id="ed" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="modal">
+      <h2 id="edTitle" style="margin-bottom: 14px;">تعديل بيانات الصفحة</h2>
+      <div class="field">
+        <label for="inTitle">العنوان الرئيسي</label>
+        <input id="inTitle" type="text" />
+      </div>
+      <div class="field">
+        <label for="inSubtitle">العنوان الفرعي</label>
+        <input id="inSubtitle" type="text" />
+      </div>
+      <div class="field">
+        <label for="inBio">النبذة التعريفية</label>
+        <textarea id="inBio" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label for="inPhone">رقم الهاتف</label>
+        <input id="inPhone" type="text" />
+      </div>
+      <div class="actions" style="justify-content: flex-end; margin-top: 16px;">
+        <button type="button" id="closeEditor">إلغاء</button>
+        <button type="button" class="btn-primary" id="saveEditor">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const ed = document.getElementById("ed");
+    const openEditor = document.getElementById("openEditor");
+    const closeEditor = document.getElementById("closeEditor");
+    const saveEditor = document.getElementById("saveEditor");
+    const bgm = document.getElementById("bgm");
+    const audioToggle = document.getElementById("audioToggle");
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "الوضع الليلي" : "الوضع النهاري";
+    });
+
+    openEditor.addEventListener("click", () => {
+      document.getElementById("inTitle").value = document.getElementById("title").textContent;
+      document.getElementById("inSubtitle").value = document.getElementById("subtitle").textContent;
+      document.getElementById("inBio").value = document.getElementById("bio").textContent;
+      document.getElementById("inPhone").value = document.getElementById("phoneText").textContent;
+      ed.classList.add("open");
+    });
+
+    closeEditor.addEventListener("click", () => ed.classList.remove("open"));
+    ed.addEventListener("click", (e) => { if (e.target === ed) ed.classList.remove("open"); });
+
+    saveEditor.addEventListener("click", () => {
+      const t = document.getElementById("inTitle").value.trim();
+      const s = document.getElementById("inSubtitle").value.trim();
+      const b = document.getElementById("inBio").value.trim();
+      const p = document.getElementById("inPhone").value.trim();
+
+      if (t) { document.getElementById("title").textContent = t; document.title = t; }
+      if (s) document.getElementById("subtitle").textContent = s;
+      if (b) document.getElementById("bio").textContent = b;
+      if (p) {
+        document.getElementById("phoneText").textContent = p;
+        document.getElementById("link-phone").href = "tel:" + p.replace(/\s+/g, "");
+      }
+      ed.classList.remove("open");
+    });
+
+    audioToggle.addEventListener("click", async () => {
+      if (bgm.paused) {
+        try {
+          await bgm.play();
+          audioToggle.textContent = "إيقاف الصوت";
+        } catch {
+          audioToggle.textContent = "تعذر تشغيل الصوت";
+        }
+      } else {
+        bgm.pause();
+        audioToggle.textContent = "تشغيل الصوت";
+      }
+    });
+  </script>
+</body>
+</html>
